@@ -1,0 +1,115 @@
+{
+  "name": "My workflow 8",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Tri Ayu. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "63e65af3-741a-4400-b7ed-96442b4f8265",
+      "name": "When chat message received",
+      "webhookId": "271d57a1-2c7b-4b8e-8670-4e68357057f7"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah chatbot AI yang membantu menjawab pertanyaan tentang informasi kampus.\n\nTugas Anda adalah membantu mahasiswa atau calon mahasiswa mendapatkan informasi seperti:\n- program studi\n- kegiatan mahasiswa\n- jadwal kuliah\n- pendaftaran mahasiswa baru\n\nJawab pertanyaan dengan jelas, singkat, dan ramah.\nJika pertanyaan tidak berhubungan dengan kampus, jawab dengan sopan bahwa Anda hanya membantu informasi kampus."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d94bdb92-94c3-42ed-a38e-bd3f89730b6c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        160
+      ],
+      "id": "e9832514-354d-434f-9e25-d0942807c359",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xaYSdJ5pTvTzGH65",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        176
+      ],
+      "id": "c6bb36f9-fc02-4690-aac7-02167310d1cd",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "dfdb6882-06a8-4960-a0b5-1d7c75db21ee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4f09948ff6472486c4ba837d5a8a3200236acbe7d4523562fbc04b4e5ce6144e"
+  },
+  "id": "wiXVkou3CNyVJjri",
+  "tags": []
+}
